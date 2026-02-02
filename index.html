@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Validation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        button {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+
+    
+    <label>
+        Name:
+        <input type="text" id="name">
+    </label>
+
+   
+    <label>
+        Email:
+        <input type="text" id="email">
+    </label>
+
+    
+    <label>
+        Mobile Number:
+        <input type="text" id="mobile">
+    </label>
+
+    
+    <label>Gender:</label>
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female
+
+    
+    <label>Hobbies:</label>
+    <input type="checkbox"> Reading
+    <input type="checkbox"> Sports
+    <input type="checkbox"> Music
+
+    
+    <br>
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+
+</form>
+
+<script>
+function validateForm() {
+
+    var name = document.getElementById("name").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var mobile = document.getElementById("mobile").value.trim();
+
+    
+    if (name === "") {
+        alert("Name cannot be empty");
+        return false;
+    }
+
+    if (email === "") {
+        alert("Email cannot be empty");
+        return false;
+    }
+
+    if (mobile === "") {
+        alert("Mobile number cannot be empty");
+        return false;
+    }
+
+    
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+        alert("Invalid email format");
+        return false;
+    }
+
+    
+    var mobilePattern = /^[0-9]{10}$/;
+    if (!mobilePattern.test(mobile)) {
+        alert("Mobile number must contain exactly 10 digits");
+        return false;
+    }
+
+    alert("Form submitted successfully!");
+    return true;
+}
+</script>
+
+</body>
+</html>
